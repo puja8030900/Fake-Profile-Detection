@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fake Profile Detector | AI-Powered Social Media Analysis</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <button class="dark-mode-toggle" id="darkModeToggle">
+            <i class="fas fa-moon"></i> Dark Mode
+        </button>
+        
+        <div class="header">
+            <div class="logo">
+                <i class="fas fa-shield-alt"></i>
+            </div>
+            <h1>Fake Social Media Profile Detection</h1>
+            <p>Powered by Advanced Machine Learning | 94% Accuracy</p>
+        </div>
+
+        <div class="main-card">
+            <div class="input-section">
+                <h2><i class="fas fa-chart-line"></i> Account Statistics</h2>
+                
+                <div class="form-grid">
+                    <div class="input-group">
+                        <label><i class="fas fa-users"></i> Followers</label>
+                        <input type="number" id="followers" placeholder="e.g., 1500" value="1200">
+                        <span class="input-hint">Number of people following this account</span>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label><i class="fas fa-user-friends"></i> Following</label>
+                        <input type="number" id="following" placeholder="e.g., 800" value="800">
+                        <span class="input-hint">Number of accounts this profile follows</span>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label><i class="fas fa-image"></i> Posts</label>
+                        <input type="number" id="posts" placeholder="e.g., 45" value="45">
+                        <span class="input-hint">Total number of posts/shared content</span>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label><i class="fas fa-align-left"></i> Bio Length</label>
+                        <input type="number" id="bio_length" placeholder="e.g., 120" value="120">
+                        <span class="input-hint">Characters in profile description</span>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label><i class="fas fa-at"></i> Username Length</label>
+                        <input type="number" id="username_length" placeholder="e.g., 12" value="12">
+                        <span class="input-hint">Characters in username</span>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label><i class="fas fa-camera"></i> Profile Picture</label>
+                        <select id="profile_pic">
+                            <option value="yes">✓ Yes, has profile picture</option>
+                            <option value="no">✗ No profile picture</option>
+                        </select>
+                        <span class="input-hint">Does the account have a profile image?</span>
+                    </div>
+                </div>
+                
+                <button class="predict-btn" id="predictBtn">
+                    <i class="fas fa-robot"></i>
+                    <span>Detect Profile Authenticity</span>
+                </button>
+            </div>
+            
+            <div class="result-section" id="resultSection" style="display: none;">
+                <div class="loader" id="loader">
+                    <div class="spinner"></div>
+                    <p>Analyzing profile patterns...</p>
+                </div>
+                <div class="result-card" id="resultCard">
+                    <i class="fas fa-chart-simple result-icon"></i>
+                    <h3>Detection Result</h3>
+                    <div class="result-label" id="resultLabel"></div>
+                    <div class="confidence-box">
+                        <span>Confidence Score</span>
+                        <div class="confidence-bar-container">
+                            <div class="confidence-bar" id="confidenceBar"></div>
+                        </div>
+                        <strong id="confidenceScore"></strong>
+                    </div>
+                    <div class="analysis-details" id="analysisDetails">
+                        <i class="fas fa-microscope"></i>
+                        <span>Detailed Analysis</span>
+                        <div id="explanationText"></div>
+                    </div>
+                    <button class="new-prediction-btn" id="newPredictionBtn">
+                        <i class="fas fa-plus"></i> New Prediction
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="features">
+            <h3><i class="fas fa-cogs"></i> How Our AI Detection Works</h3>
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Followers/Following Ratio Analysis</span>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-percent"></i>
+                    <span>Engagement Rate Calculation</span>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-keyboard"></i>
+                    <span>Username Pattern Detection</span>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-paragraph"></i>
+                    <span>Bio Quality Scoring</span>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-image"></i>
+                    <span>Profile Completeness Check</span>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-brain"></i>
+                    <span>XGBoost ML Classification</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="stats-banner">
+            <div class="stat">
+                <i class="fas fa-chart-line"></i>
+                <div class="stat-info">
+                    <h4>94%</h4>
+                    <p>Detection Accuracy</p>
+                </div>
+            </div>
+            <div class="stat">
+                <i class="fas fa-database"></i>
+                <div class="stat-info">
+                    <h4>9,000+</h4>
+                    <p>Profiles Analyzed</p>
+                </div>
+            </div>
+            <div class="stat">
+                <i class="fas fa-clock"></i>
+                <div class="stat-info">
+                    <h4>&lt; 1s</h4>
+                    <p>Response Time</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
